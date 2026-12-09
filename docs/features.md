@@ -27,6 +27,7 @@ The reference is Aside's [browser guide](https://docs.aside.com/help/browser-bas
 | File downloads, imports, extensions | Not implemented |
 | Desktop control and file tools | Not implemented |
 | Remote hosts, cloud agents, messaging, sync | Not implemented |
-| macOS/Windows installers | Build targets configured; OS behavior unverified |
+| Windows installers | Universal x64/ARM64 NSIS setup and portable ZIP builds; native Windows runtime unverified |
+| macOS installers | Build target configured; OS behavior unverified |
 
 OpenSide's conservative action approvals are its own design choice. There is no claim that this policy reproduces Aside's classifier or security implementation.

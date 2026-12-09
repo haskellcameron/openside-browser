@@ -20,7 +20,7 @@ const shellUrl=pathToFileURL(path.join(root,'ui/index.html')).href;
 const publicState=()=>({
   tabs:store.data.tabs,activeTab:store.data.activeTab,bookmarks:store.data.bookmarks,
   tasks:store.data.tasks.map(({messages,...task})=>task),memory:store.data.memory,routines:store.data.routines,
-  settings:store.data.settings,approvals:approvals.list(),desktop:true,
+  settings:store.data.settings,approvals:approvals.list(),desktop:true,platform:process.platform,
   provider:{hasKey:!!getKey(),keyStorage:store.data.encryptedKey?'OS encrypted':sessionKey?'This session only':process.env.OPENSIDE_API_KEY?'Environment':'None'},
 });
 const changed=()=>{if(window&&!window.isDestroyed()&&store&&approvals)window.webContents.send('openside:state',publicState());};

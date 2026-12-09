@@ -1,6 +1,6 @@
 {
   "name": "openside-browser",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "description": "An open-source, local-first browser for people and agents.",
   "type": "module",
@@ -16,18 +16,37 @@
     "check": "node scripts/check.js",
     "preview": "node scripts/preview.js",
     "pack": "electron-builder --dir",
-    "dist": "electron-builder"
+    "dist": "electron-builder",
+    "dist:win": "node scripts/build-windows.js",
+    "verify:win": "node scripts/verify-windows.js"
   },
   "dependencies": {"@modelcontextprotocol/sdk": "1.32.2"},
   "devDependencies": {"electron": "45.6.2", "electron-builder": "26.18.0"},
   "build": {
     "appId": "org.openside.browser",
     "productName": "OpenSide",
+    "toolsets": {"nsis": "1.2.1"},
     "icon": "ui/icon.png",
     "files": ["src/**/*", "ui/**/*", "bin/**/*", "package.json", "LICENSE"],
     "directories": {"output": "release"},
     "linux": {"target": ["AppImage", "deb"], "category": "Network"},
     "mac": {"target": ["dmg"], "category": "public.app-category.productivity"},
-    "win": {"target": ["nsis"]}
+    "win": {
+      "target": ["nsis", "zip"],
+      "artifactName": "OpenSide-${version}-windows-${arch}.${ext}",
+      "requestedExecutionLevel": "asInvoker"
+    },
+    "nsis": {
+      "artifactName": "OpenSide-${version}-Windows-Setup.${ext}",
+      "oneClick": false,
+      "perMachine": false,
+      "allowElevation": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "OpenSide",
+      "packElevateHelper": false,
+      "deleteAppDataOnUninstall": false
+    }
   }
 }

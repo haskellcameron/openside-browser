@@ -10,6 +10,8 @@ The screenshot shows the interface-only preview; native browser behavior is cove
 
 ## Run locally
 
+For the Windows desktop installer and portable editions, see [Windows setup](docs/windows.md). The installer includes both Intel/AMD x64 and ARM64 builds, desktop/Start menu shortcuts, and per-user installation. No Node.js installation is needed to use the packaged app.
+
 Install Node.js 22 or later, then:
 
 ```sh
@@ -19,7 +21,7 @@ npm start
 
 A Linux x64 AppImage is also available in the repository's Releases. Mark it executable before launching. On systems without FUSE, use `./OpenSide-0.1.0.AppImage --appimage-extract-and-run`; this keeps Chromium's sandbox enabled.
 
-Linux needs a graphical desktop and the system libraries required by Electron. Keep Chromium's sandbox enabled. macOS and Windows targets are configured but have not been tested on those operating systems.
+Linux needs a graphical desktop and the system libraries required by Electron. Keep Chromium's sandbox enabled. Windows packages are cross-built and checked for binary architecture, bundled source, metadata, and archive integrity. Native Windows laptop runtime testing and macOS packaging remain unverified.
 
 ### Connect a model
 
@@ -107,6 +109,8 @@ npm run check            # Syntax validation
 npm run preview          # Clearly labeled interface-only web preview
 npm run pack             # Unpacked native app
 npm run dist             # Installer for the current OS
+npm run dist:win         # Windows x64 + ARM64 setup and portable ZIPs
+npm run verify:win       # Windows binaries, bundles, ZIPs, and setup payloads
 ```
 
 The desktop tests use temporary profiles and a local fixture website. The model transport is tested with a deterministic fixture, not a live LLM. The web preview stores only its own demo notes in browser local storage; it does not run a browser engine or model. Source and OS packaging are configured in `package.json`; [verification details](docs/verification.md) distinguish tested paths from unverified targets.

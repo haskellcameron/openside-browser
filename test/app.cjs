@@ -25,6 +25,7 @@ async function until(read,predicate){for(let i=0;i<300;i++){const value=await re
   const win=BrowserWindow.getAllWindows()[0];
   const text=await win.webContents.executeJavaScript('document.body.innerText');
   assert.match(text,/Make room for/);assert.ok(!text.includes('Interface preview'));
+  assert.ok(text.includes(process.platform==='darwin'?'⌘ E':'Ctrl E'),'Shortcut hint matches the desktop platform');
   const invoke=(method,args)=>connectApi(directory,method,args);
   const tab=await invoke('tool',{name:'browser_open',arguments:{url:base}});global.fixtureTab=tab.id;
   await until(()=>invoke('state'),state=>state.tabs.some(t=>t.id===tab.id&&!t.loading));

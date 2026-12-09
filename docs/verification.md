@@ -29,3 +29,15 @@ The web interface was inspected in a real browser through the computer-use tool.
 - The approval path is tested on deterministic pages; it is not proof against malicious same-page mutation, prompt injection, compromised dependencies, or arbitrary Chromium vulnerabilities.
 - No end-to-end tests used private user accounts, sent messages, made purchases, or filled real credentials.
 - Aside's proprietary app internals and benchmark results were not verified. [The investigation ledger](investigation.md) describes the precise research scope.
+
+## Windows desktop release — December 9, 2026
+
+Version 0.1.1 was cross-built on Linux x64 with Electron 45.6.2, electron-builder 26.18.0, and its pinned NSIS 1.2.1 toolset. The generated universal setup contains both Intel/AMD x64 and ARM64 applications. Separate portable ZIPs are also included. No code-signing certificate was configured; these alpha artifacts are unsigned.
+
+`npm run dist:win` passed. The build uses electron-builder's existing `UninstallerReader` to extract the generated uninstaller instead of executing it under Wine. The standard NSIS installer template and default native Windows build path are retained. No Windows executable was run to produce this cross-build.
+
+`npm run verify:win` passed. It parsed each PE executable and checked its native machine type (`0x8664` for x64, `0xaa64` for ARM64), product name, version resource, and icon; inspected both packaged application archives and required source files; tested both ZIP archives; parsed the setup program's version resources and NSIS header; extracted and tested both embedded payload archives; and verified that those payloads contain the two distinct native executables.
+
+The 12 core/transport tests and two Linux Electron integration programs passed after the portability changes. The native app integration also checked that shortcut hints follow the desktop platform. Syntax checks passed for all 14 source/build scripts. File-URL conversion in the checker and MCP client test now uses `fileURLToPath`; POSIX permission assertions are conditional on a POSIX host.
+
+Native Windows installation, browser runtime, named-pipe permissions, DPAPI behavior, and ARM64 hardware execution remain unverified. The installer is configured for per-user installation without elevation and preserves app data on uninstall; those installation behaviors still need a native Windows acceptance check. Packaging checks do not establish native runtime correctness.

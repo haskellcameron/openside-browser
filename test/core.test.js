@@ -27,7 +27,7 @@ test('Memory persists through restart and remains searchable and editable',t=>{
   const reopened=new Store(directory);assert.equal(reopened.memorySearch('research links')[0].id,note.id);
   reopened.memorySave({id:note.id,title:'Research project',content:'Updated preference'});
   assert.equal(new Store(directory).data.memory.length,1);
-  assert.equal(fs.statSync(store.file).mode&0o777,0o600);
+  if(process.platform!=='win32')assert.equal(fs.statSync(store.file).mode&0o777,0o600);
 });
 test('Interrupted tasks are marked recoverable after restart',t=>{
   const directory=temp(t);const store=new Store(directory);store.data.tasks.push({status:'running'});store.save();
