@@ -1,0 +1,33 @@
+{
+  "name": "openside-browser",
+  "version": "0.1.0",
+  "private": true,
+  "description": "An open-source, local-first browser for people and agents.",
+  "type": "module",
+  "main": "src/main.js",
+  "license": "MIT",
+  "author": "OpenSide contributors",
+  "engines": {"node": ">=22"},
+  "bin": {"openside": "bin/openside.js"},
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test test/*.test.js",
+    "test:desktop": "electron test/desktop.cjs && electron test/app.cjs",
+    "check": "node scripts/check.js",
+    "preview": "node scripts/preview.js",
+    "pack": "electron-builder --dir",
+    "dist": "electron-builder"
+  },
+  "dependencies": {"@modelcontextprotocol/sdk": "1.32.2"},
+  "devDependencies": {"electron": "45.6.2", "electron-builder": "26.18.0"},
+  "build": {
+    "appId": "org.openside.browser",
+    "productName": "OpenSide",
+    "icon": "ui/icon.png",
+    "files": ["src/**/*", "ui/**/*", "bin/**/*", "package.json", "LICENSE"],
+    "directories": {"output": "release"},
+    "linux": {"target": ["AppImage", "deb"], "category": "Network"},
+    "mac": {"target": ["dmg"], "category": "public.app-category.productivity"},
+    "win": {"target": ["nsis"]}
+  }
+}
